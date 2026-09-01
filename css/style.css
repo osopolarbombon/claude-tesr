@@ -1,0 +1,597 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600&display=swap");
+
+:root {
+  --cream: #f5ede1;
+  --paper: #fbf7f0;
+  --ink: #241f1c;
+  --ink-soft: #5a5049;
+  --terracotta: #c1502e;
+  --forest: #2f3b2c;
+  --gold: #b8863b;
+  --line: rgba(36, 31, 28, 0.14);
+  --shadow: 0 12px 32px rgba(47, 59, 44, 0.1);
+  --radius: 2px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "Work Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+.display {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.eyebrow {
+  font-family: "Work Sans", sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  font-weight: 600;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.site-header .container {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: 22px;
+  padding-bottom: 20px;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-family: "Fraunces", serif;
+  font-style: italic;
+  font-size: 1.7rem;
+  font-weight: 500;
+  color: var(--forest);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand small {
+  display: block;
+  font-family: "Work Sans", sans-serif;
+  font-style: normal;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+
+nav.main-nav {
+  display: flex;
+  gap: 26px;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+nav.main-nav a {
+  text-decoration: none;
+  color: var(--ink-soft);
+  padding-bottom: 3px;
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+nav.main-nav a:hover,
+nav.main-nav a.active {
+  color: var(--terracotta);
+  border-color: var(--terracotta);
+}
+
+/* ---------- Layout shell ---------- */
+
+main {
+  padding: 48px 0 90px;
+}
+
+.view {
+  animation: fade-in 0.25s ease;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Tonight hero ---------- */
+
+.tonight-hero {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 48px;
+  align-items: center;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 40px;
+  box-shadow: var(--shadow);
+}
+
+.tonight-hero .plate-frame {
+  background: var(--cream);
+  border-radius: 50%;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.dish-illustration {
+  width: 100%;
+  height: 100%;
+}
+
+.tonight-date {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  margin-top: 4px;
+  margin-bottom: 18px;
+}
+
+.tonight-hero h1 {
+  font-size: 2.5rem;
+  line-height: 1.08;
+  margin-bottom: 10px;
+}
+
+.tonight-hero .subtitle {
+  font-family: "Fraunces", serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--forest);
+  margin-bottom: 18px;
+}
+
+.meta-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  margin-bottom: 24px;
+}
+
+.meta-row span {
+  border-left: 2px solid var(--gold);
+  padding-left: 10px;
+}
+
+.actions-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn {
+  display: inline-block;
+  font-family: "Work Sans", sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 13px 26px;
+  border-radius: var(--radius);
+  border: 1px solid var(--forest);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  background: transparent;
+}
+
+.btn-primary {
+  background: var(--forest);
+  color: var(--paper);
+}
+
+.btn-primary:hover {
+  background: #24301f;
+}
+
+.btn-ghost {
+  color: var(--forest);
+  border-color: var(--line);
+}
+
+.btn-ghost:hover {
+  border-color: var(--forest);
+}
+
+/* ---------- Section headings ---------- */
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 64px 0 22px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.section-heading h2 {
+  font-size: 1.5rem;
+}
+
+.section-lede {
+  color: var(--ink-soft);
+  max-width: 640px;
+  margin-bottom: 22px;
+}
+
+/* ---------- Recipe grid / cards ---------- */
+
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 24px;
+}
+
+.recipe-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  text-decoration: none;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.recipe-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.recipe-card .plate-frame {
+  background: var(--cream);
+  border-radius: 50%;
+  aspect-ratio: 1;
+  width: 100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.recipe-card h3 {
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.recipe-card .card-sub {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  text-align: center;
+  font-style: italic;
+}
+
+.recipe-card .card-meta {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  text-align: center;
+}
+
+.stars-mini {
+  text-align: center;
+  color: var(--gold);
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+}
+
+/* ---------- Recipe detail ---------- */
+
+.recipe-detail-head {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 44px;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.recipe-detail-head .plate-frame {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  aspect-ratio: 1;
+  padding: 20px;
+}
+
+.back-link {
+  display: inline-block;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  text-decoration: none;
+  margin-bottom: 18px;
+}
+
+.back-link:hover {
+  color: var(--terracotta);
+}
+
+.recipe-detail-head h1 {
+  font-size: 2.1rem;
+  margin-bottom: 8px;
+}
+
+.recipe-detail-head .subtitle {
+  font-family: "Fraunces", serif;
+  font-style: italic;
+  color: var(--forest);
+  font-size: 1.05rem;
+  margin-bottom: 16px;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 50px;
+}
+
+.panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+
+.panel h3 {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--terracotta);
+  margin-bottom: 16px;
+}
+
+.ingredients-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ingredients-list li {
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 0.94rem;
+}
+
+.ingredients-list li:last-child {
+  border-bottom: none;
+}
+
+.steps-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: step;
+}
+
+.steps-list li {
+  counter-increment: step;
+  padding: 0 0 22px 46px;
+  position: relative;
+  font-size: 0.98rem;
+}
+
+.steps-list li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -2px;
+  font-family: "Fraunces", serif;
+  font-size: 1.2rem;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.inspiration-quote {
+  border-left: 3px solid var(--gold);
+  padding-left: 20px;
+  font-family: "Fraunces", serif;
+  font-style: italic;
+  color: var(--forest);
+  margin: 32px 0;
+  font-size: 1.05rem;
+}
+
+.wine-panel {
+  background: var(--forest);
+  color: var(--paper);
+  border-radius: var(--radius);
+  padding: 26px 28px;
+  margin: 32px 0;
+}
+
+.wine-panel .eyebrow {
+  color: var(--gold);
+}
+
+.wine-panel h4 {
+  font-family: "Fraunces", serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  margin: 6px 0 10px;
+}
+
+.wine-panel p {
+  color: rgba(251, 247, 240, 0.85);
+  margin: 0;
+  font-size: 0.94rem;
+}
+
+/* ---------- Cooking log ---------- */
+
+.log-panel {
+  margin-top: 44px;
+}
+
+.rating-input {
+  display: flex;
+  gap: 6px;
+  font-size: 1.6rem;
+  color: var(--line);
+  margin: 6px 0 18px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.rating-input .star {
+  transition: color 0.1s;
+}
+
+.rating-input .star.filled,
+.rating-input:hover .star.hovered {
+  color: var(--gold);
+}
+
+textarea.note-input {
+  width: 100%;
+  min-height: 96px;
+  padding: 14px;
+  font-family: "Work Sans", sans-serif;
+  font-size: 0.94rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--cream);
+  resize: vertical;
+  margin-bottom: 14px;
+}
+
+textarea.note-input:focus,
+.rating-input:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+.log-entry {
+  border-bottom: 1px solid var(--line);
+  padding: 16px 0;
+}
+
+.log-entry:last-child {
+  border-bottom: none;
+}
+
+.log-entry-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+
+.log-entry-meta .stars {
+  color: var(--gold);
+}
+
+.empty-log {
+  color: var(--ink-soft);
+  font-style: italic;
+  font-size: 0.92rem;
+}
+
+/* ---------- About ---------- */
+
+.about-copy {
+  max-width: 620px;
+}
+
+.about-copy p {
+  margin-bottom: 18px;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 28px 0;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 720px) {
+  .tonight-hero,
+  .recipe-detail-head,
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+
+  .tonight-hero .plate-frame,
+  .recipe-detail-head .plate-frame {
+    max-width: 220px;
+    margin: 0 auto;
+  }
+
+  .site-header .container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
