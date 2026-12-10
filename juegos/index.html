@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pasaporte a Japón</title>
+<meta name="claude:search" content="Colección de juegos para practicar español con temas de Japón, fútbol y ciencias: memorama, sopa de letras, penaltis de tiempos verbales y frases revueltas. La alumna gana sellos en un pasaporte al completar cada juego. Estilo de pasaporte japonés con monte Fuji, torii rojo y cerezos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a playful game booklet for an 11-year-old, bright but tidy
+   IDEA a Japanese travel passport whose pages are games; each finished game earns an eki-style stamp
+   PICTURE the live game board itself (cards, letter grid, goal), under an indigo band with Fuji and torii
+   COLOUR white paper, indigo #1d2f6f, torii vermilion #e0362c, sakura pink, pitch green for football
+   TYPE Zen Maru Gothic (rounded Japanese-style display) + Nunito
+   LAYOUT indigo band with title and stamps; tab row; the board centred and large, controls beside on laptop, below on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1430);--ink:light-dark(#16203f,#eef1fb);--soft:light-dark(#5a6488,#a9b2d6);--line:light-dark(#dfe3f0,#2a3463);--panel:light-dark(#f5f7fd,#151d42);--indigo:#1d2f6f;--red:#e0362c;--sakura:light-dark(#fbd3dd,#5a2a3c);--pink:#e9789a;--gold:#f2b632;--grass:#2f8f4e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Maru Gothic",Nunito,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.top{background:var(--indigo);color:#fff;position:relative;overflow:hidden}
+.top svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.topin{position:relative;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between;padding:28px max(5vw,16px) 22px;max-width:1240px;margin:auto}
+.top h1{font-size:clamp(32px,5vw,48px);font-weight:900}
+.top p{margin:6px 0 0;color:#dfe5ff;max-width:34em}
+.stamps{display:flex;gap:10px;flex-wrap:wrap}
+.stamp{width:64px;height:64px;border-radius:50%;border:2px dashed rgba(255,255,255,.45);display:grid;place-items:center;text-align:center;font:700 11px/1.1 "Zen Maru Gothic",sans-serif;color:rgba(255,255,255,.6);padding:6px}
+.stamp.on{border:3px double var(--red);background:#fff;color:var(--red);transform:rotate(-8deg);animation:pop .4s}
+@keyframes pop{from{transform:scale(1.6) rotate(10deg);opacity:0}}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px);max-width:1240px;margin:auto}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:800;padding:10px 16px;border-radius:999px;min-height:44px;display:flex;align-items:center;gap:8px}
+nav a .k{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--sakura);font:900 13px "Zen Maru Gothic",sans-serif}
+nav a[aria-current=page]{background:var(--red);color:#fff}
+nav a[aria-current=page] .k{background:#fff;color:var(--red)}
+main{max-width:1240px;margin:auto;padding:24px max(5vw,16px) 48px}
+.game{display:none}.game.on{display:block}
+.head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+.head h2{font-size:clamp(28px,4vw,40px)}
+.head p{margin:4px 0 0;color:var(--soft);max-width:44em}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 14px;min-height:44px;font-weight:800}
+.btn:hover{border-color:var(--indigo)}
+.btn.main{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.btn.sel{background:var(--sakura);border-color:var(--pink)}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:start}
+.side{background:var(--panel);border-radius:16px;padding:18px;display:grid;gap:14px}
+.side h3{font-size:20px}
+.big{font:900 clamp(28px,4vw,40px)/1 "Zen Maru Gothic",sans-serif;white-space:nowrap}
+.lbl{color:var(--soft);font-size:14px}
+.msg{min-height:1.6em;font-weight:800}
+.ok{color:var(--grass)}.bad{color:var(--red)}
+/* memorama */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.card{aspect-ratio:16/10;border:0;padding:0;background:none;perspective:700px}
+.card .f{position:relative;display:block;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.up .f{transform:rotateY(180deg)}
+.card .a,.card .b{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;display:grid;place-items:center;padding:8px;text-align:center}
+.card .a{background:var(--red) radial-gradient(circle at 50% 50%,#fff 0 18%,transparent 19%);box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 7px var(--red)}
+.card .b{transform:rotateY(180deg);background:var(--bg);border:2px solid var(--line);font-weight:800;font-size:clamp(13px,1.6vw,17px);line-height:1.2}
+.card .b.t{font:900 clamp(15px,2vw,22px)/1.1 "Zen Maru Gothic",sans-serif;color:var(--indigo);background:var(--panel)}
+:root[data-theme=dark] .card .b.t{color:#c9d4ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .card .b.t{color:#c9d4ff}}
+.card.done .b{border-color:var(--grass);box-shadow:inset 0 0 0 2px var(--grass)}
+.players{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pl{border-radius:12px;padding:8px 10px;border:2px solid var(--line)}
+.pl.turn{border-color:var(--red);background:var(--sakura)}
+.pl input{width:100%;border:0;background:none;font:800 16px Nunito,sans-serif;color:var(--ink);padding:0}
+/* sopa */
+.grid{display:grid;gap:3px;touch-action:none;user-select:none;-webkit-user-select:none;max-width:540px}
+.cell{aspect-ratio:1;border:0;border-radius:8px;background:var(--panel);font:900 clamp(14px,2.6vw,24px) "Zen Maru Gothic",sans-serif;display:grid;place-items:center;padding:0}
+.cell.hl{background:var(--gold);color:#16203f}
+.cell.f0{background:#ffc4d3;color:#16203f}.cell.f1{background:#bfe3c8;color:#16203f}.cell.f2{background:#c6d4ff;color:#16203f}.cell.f3{background:#ffe1a8;color:#16203f}
+.words{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.words li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding-bottom:4px}
+.words li.got{color:var(--grass)}.words li.got b{text-decoration:line-through}
+/* penaltis */
+.pitch{border-radius:18px;overflow:hidden;background:#1f6f3c}
+.pitch svg{display:block;width:100%;height:auto}
+#ball,#keeper{transition:transform .6s cubic-bezier(.2,.8,.3,1);transform-box:fill-box;transform-origin:center}
+.q{font:800 clamp(18px,2.4vw,24px)/1.35 Nunito,sans-serif;margin:14px 0 10px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.opts .btn{font-size:17px;padding:10px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--line)}
+.dot.g{background:var(--grass);border-color:var(--grass)}.dot.x{background:var(--red);border-color:var(--red)}
+/* frases */
+.tray{display:flex;flex-wrap:wrap;gap:8px;min-height:64px;padding:12px;border-radius:14px;border:2px dashed var(--line)}
+.tray.ans{background:var(--panel);border-style:solid;margin-bottom:12px}
+.tok{border:2px solid var(--indigo);background:var(--bg);border-radius:10px;padding:8px 12px;min-height:44px;font-weight:800;font-size:17px}
+.ans .tok{background:var(--indigo);color:#fff}
+.hint{display:inline-block;background:var(--sakura);border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px}
+details{margin-top:32px;background:var(--panel);border-radius:14px;padding:14px 18px}
+summary{font-weight:800;cursor:pointer}
+@media(max-width:900px){.lay{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.top svg.scene{opacity:.3}.cards{gap:6px}.card .b{font-size:12px;padding:4px}.stamp{width:52px;height:52px;font-size:10px}.opts{grid-template-columns:minmax(0,1fr)}.grid{gap:2px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+<svg class="scene" viewBox="0 0 1200 200" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<circle cx="980" cy="70" r="46" fill="#e0362c"/>
+<path d="M700 200 L900 92 Q930 78 960 92 L1180 200Z" fill="#2c4392"/>
+<path d="M883 101 L900 92 Q930 78 960 92 L978 102 L958 112 L944 104 L930 114 L914 104 L900 112Z" fill="#fff"/>
+<path d="M560 200 L760 130 L900 200Z" fill="#253a83"/>
+<g fill="#e0362c"><rect x="1070" y="96" width="10" height="104"/><rect x="1130" y="96" width="10" height="104"/><path d="M1050 86 Q1105 96 1160 86 L1162 98 Q1105 106 1048 98Z"/><rect x="1060" y="112" width="90" height="8"/></g>
+<g fill="#fbd3dd" opacity=".85"><circle cx="640" cy="40" r="5"/><circle cx="700" cy="70" r="4"/><circle cx="790" cy="30" r="6"/><circle cx="560" cy="80" r="3"/><circle cx="1180" cy="40" r="5"/><circle cx="860" cy="160" r="4"/></g>
+</svg>
+<div class="topin">
+<div><h1>Pasaporte a Japón</h1><p>Cuatro juegos de español con cultura japonesa, fútbol y ciencia. Completa cada uno y gana su sello.</p></div>
+<div class="stamps" id="stamps"></div>
+</div>
+</header>
+<nav><div class="in" id="tabs"></div></nav>
+<main>
+
+<section class="game" id="g-memorama">
+<div class="head"><div><h2>Memorama</h2><p>Da la vuelta a dos cartas. Si la palabra y su definición (o el verbo y su forma) coinciden, ¡son pareja!</p></div>
+<div class="row" id="memDecks"></div></div>
+<div class="lay"><div class="cards" id="cards"></div>
+<aside class="side"><div><div class="lbl">Parejas</div><div class="big" id="memPairs">0 / 8</div></div>
+<div><div class="lbl">Intentos</div><div class="big" id="memMoves">0</div></div>
+<div class="row"><button class="btn sel" id="mem1">1 jugadora</button><button class="btn" id="mem2">2 jugadoras</button></div>
+<div class="players" id="memPlayers" hidden><div class="pl" id="pl0"><input id="pn0" value="Alumna" aria-label="Nombre jugadora 1"><b id="ps0">0</b></div><div class="pl" id="pl1"><input id="pn1" value="Profe" aria-label="Nombre jugadora 2"><b id="ps1">0</b></div></div>
+<div class="msg" id="memMsg"></div>
+<button class="btn main" id="memNew">Nueva partida</button></aside></div>
+</section>
+
+<section class="game" id="g-sopa">
+<div class="head"><div><h2>Sopa de letras</h2><p>Arrastra el dedo (o toca la primera y la última letra) para marcar cada palabra. Pueden ir en cualquier dirección, ¡también al revés! Sin tildes.</p></div>
+<div class="row" id="sopaThemes"></div></div>
+<div class="lay"><div class="grid" id="grid"></div>
+<aside class="side"><h3 id="sopaTitle"></h3><p class="lbl" id="sopaNote"></p><ul class="words" id="words"></ul><div class="msg" id="sopaMsg"></div><button class="btn main" id="sopaNew">Nueva sopa</button></aside></div>
+</section>
+
+<section class="game" id="g-penaltis">
+<div class="head"><div><h2>Penaltis de verbos</h2><p>Elige la forma correcta para chutar. Si aciertas, ¡gol! Si fallas, el portero la para. Ganas la tanda contra los Tokio Dragons si marcas más goles.</p></div></div>
+<div class="lay"><div>
+<div class="pitch"><svg viewBox="0 0 400 230" aria-label="Portería con portero y balón">
+<defs><pattern id="net" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 0L10 10M10 0L0 10" stroke="#ffffff" stroke-opacity=".35" stroke-width="1"/></pattern></defs>
+<rect width="400" height="230" fill="#7cc1ff"/><path d="M0 70 Q80 40 160 62 Q250 30 400 60 V130 H0Z" fill="#3b7f4f" opacity=".5"/>
+<rect y="118" width="400" height="112" fill="#2f8f4e"/><g fill="#38a05a"><rect x="0" y="118" width="50" height="112"/><rect x="100" y="118" width="50" height="112"/><rect x="200" y="118" width="50" height="112"/><rect x="300" y="118" width="50" height="112"/></g>
+<rect x="80" y="40" width="240" height="92" fill="url(#net)"/><path d="M80 132 V40 H320 V132" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+<path d="M30 132 H370 M130 132 L110 175 H290 L270 132" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>
+<g id="keeper"><rect x="186" y="76" width="28" height="34" rx="8" fill="#e0362c"/><circle cx="200" cy="66" r="11" fill="#f2c9a0"/><path d="M189 62 Q200 50 211 62" fill="#16203f"/><rect x="170" y="80" width="18" height="8" rx="4" fill="#e0362c"/><rect x="212" y="80" width="18" height="8" rx="4" fill="#e0362c"/><circle cx="168" cy="84" r="6" fill="#f2b632"/><circle cx="232" cy="84" r="6" fill="#f2b632"/><rect x="189" y="108" width="9" height="22" rx="4" fill="#16203f"/><rect x="202" y="108" width="9" height="22" rx="4" fill="#16203f"/></g>
+<g id="ball"><circle cx="200" cy="192" r="13" fill="#fff" stroke="#16203f" stroke-width="2"/><path d="M200 186 l6 4 -2 7 h-8 l-2 -7z" fill="#16203f"/></g>
+<text id="shout" x="200" y="28" text-anchor="middle" font-family="Zen Maru Gothic,sans-serif" font-weight="900" font-size="26" fill="#16203f"></text>
+</svg></div>
+<p class="q" id="penQ"></p>
+<div class="opts" id="penOpts"></div>
+<p class="msg" id="penMsg"></p>
+<button class="btn main" id="penNext" hidden>Siguiente penalti</button>
+</div>
+<aside class="side"><h3>Marcador</h3>
+<div><div class="lbl" id="youName">Tú</div><div class="row"><span class="big" id="youGoals">0</span><div class="dots" id="youDots"></div></div></div>
+<div><div class="lbl">Tokio Dragons</div><div class="row"><span class="big" id="rivGoals">0</span><div class="dots" id="rivDots"></div></div></div>
+<p class="lbl" id="penRound"></p>
+<button class="btn" id="penNew">Nueva tanda</button></aside></div>
+</section>
+
+<section class="game" id="g-frases">
+<div class="head"><div><h2>Frases revueltas</h2><p>Toca las palabras en el orden correcto para formar la frase. Toca una palabra de arriba para devolverla. La pista te dice qué tiempo verbal aparece.</p></div><span class="big" id="frProg">1 / 10</span></div>
+<p><span class="hint" id="frHint"></span></p>
+<div class="tray ans" id="frAns" aria-label="Tu frase"></div>
+<div class="tray" id="frPool" aria-label="Palabras disponibles"></div>
+<p class="msg" id="frMsg"></p>
+<div class="row"><button class="btn main" id="frCheck">Comprobar</button><button class="btn" id="frClear">Borrar</button><button class="btn" id="frNext">Saltar / siguiente</button></div>
+</section>
+
+<details><summary>Ideas para la clase</summary>
+<ul><li>Memorama: cada pareja encontrada, la alumna inventa una frase con esa palabra o ese verbo en otro tiempo.</li>
+<li>Sopa de letras de verbos: al encontrar cada forma, pregúntale por qué es irregular y que la cambie a otra persona.</li>
+<li>Penaltis: después de cada tiro, que explique con sus palabras por qué se usa ese tiempo.</li>
+<li>Frases revueltas: pídele que transforme la frase a otro tiempo (presente → pasado, indicativo → subjuntivo).</li></ul></details>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const GAMES=[['memorama','Memorama'],['sopa','Sopa de letras'],['penaltis','Penaltis de verbos'],['frases','Frases revueltas']];
+let stamps={};
+try{stamps=JSON.parse(localStorage.getItem('pj-stamps')||'{}')}catch(e){}
+window.claude?.hot?.data?.stamps&&(stamps=window.claude.hot.data.stamps);
+window.claude?.hot?.snapshot?.(()=>({stamps}));
+const drawStamps=()=>{$('stamps').innerHTML=GAMES.map(([k,n])=>`<div class="stamp${stamps[k]?' on':''}" title="${n}">${stamps[k]?n+'<br>✓':n}</div>`).join('')};
+const award=k=>{if(!stamps[k]){stamps[k]=1;try{localStorage.setItem('pj-stamps',JSON.stringify(stamps))}catch(e){}drawStamps()}};
+drawStamps();
+
+$('tabs').innerHTML=GAMES.map(([k,n],i)=>`<a href="#${k}" data-k="${k}"><span class="k">${i+1}</span>${n}</a>`).join('');
+const route=()=>{const k=GAMES.some(g=>g[0]===location.hash.slice(1))?location.hash.slice(1):'memorama';
+document.querySelectorAll('.game').forEach(s=>s.classList.toggle('on',s.id==='g-'+k));
+document.querySelectorAll('#tabs a').forEach(a=>{if(a.dataset.k===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})};
+addEventListener('hashchange',route);route();
+
+/* ---------- MEMORAMA ---------- */
+const DECKS={
+'Japón':[['sushi','Arroz con pescado crudo y alga'],['kimono','Traje tradicional largo de seda'],['origami','Arte de doblar papel'],['samurái','Guerrero de la antigua nobleza'],['sakura','Flor del cerezo'],['monte Fuji','Volcán más alto de Japón'],['manga','Cómic que se lee de derecha a izquierda'],['palillos','Se usan para comer en vez de tenedor'],['haiku','Poema de tres versos: 5, 7 y 5 sílabas'],['Shinkansen','Tren bala'],['Tokio','Capital de Japón'],['yen','Moneda de Japón'],['ramen','Sopa de fideos con caldo'],['tsunami','Ola gigante causada por un terremoto'],['karaoke','Cantar con música grabada'],['katana','Espada curva de los samuráis']],
+'Verbos':[['ir · pretérito · nosotros','fuimos'],['hacer · futuro · yo','haré'],['poder · condicional · ella','podría'],['tener · subj. presente · tú','tengas'],['ser · imperfecto · ellos','eran'],['decir · pretérito · ellos','dijeron'],['poner · pluscuamperfecto · yo','había puesto'],['querer · subj. imperfecto · yo','quisiera'],['saber · futuro · nosotros','sabremos'],['venir · pretérito · usted','vino'],['ver · perfecto · tú','has visto'],['romper · participio','roto'],['salir · imperativo · tú','sal'],['dormir · gerundio','durmiendo'],['jugar · subj. presente · nosotros','juguemos'],['caber · presente · yo','quepo']],
+'Fútbol y ciencia':[['árbitro','Hace cumplir las reglas del partido'],['portero','Puede tocar el balón con las manos'],['fuera de juego','Posición prohibida al recibir un pase'],['córner','Saque desde la esquina del campo'],['Mundial','Torneo de selecciones cada cuatro años'],['tarjeta roja','Expulsión del partido'],['volcán','Montaña que expulsa lava'],['terremoto','Movimiento brusco de la corteza terrestre'],['fotosíntesis','Las plantas fabrican alimento con luz'],['gravedad','Fuerza que nos atrae hacia la Tierra'],['átomo','Partícula más pequeña de un elemento'],['imán','Atrae objetos de hierro'],['microscopio','Sirve para ver cosas diminutas'],['célula','Unidad básica de los seres vivos'],['oxígeno','Gas que necesitamos para respirar'],['planeta','Cuerpo que gira alrededor de una estrella']]};
+let deck='Japón',two=false,mem={};
+$('memDecks').innerHTML=Object.keys(DECKS).map(d=>`<button class="btn" data-d="${esc(d)}">${esc(d)}</button>`).join('');
+const memNew=()=>{
+document.querySelectorAll('#memDecks .btn').forEach(b=>b.classList.toggle('sel',b.dataset.d===deck));
+const pairs=shuffle(DECKS[deck]).slice(0,8);
+const cards=shuffle(pairs.flatMap((p,i)=>[{id:i,txt:p[0],t:1},{id:i,txt:p[1],t:0}]));
+mem={cards,open:[],found:0,moves:0,turn:0,score:[0,0],lock:false};
+$('cards').innerHTML=cards.map((c,i)=>`<button class="card" data-i="${i}" aria-label="Carta ${i+1}"><span class="f"><span class="a"></span><span class="b${c.t?' t':''}">${esc(c.txt)}</span></span></button>`).join('');
+memInfo('');};
+const memInfo=m=>{$('memPairs').textContent=mem.found+' / 8';$('memMoves').textContent=mem.moves;$('memMsg').innerHTML=m;
+$('memPlayers').hidden=!two;[0,1].forEach(p=>{$('ps'+p).textContent=mem.score[p];$('pl'+p).classList.toggle('turn',two&&mem.turn===p)})};
+$('cards').addEventListener('click',e=>{const b=e.target.closest('.card');if(!b||mem.lock)return;const i=+b.dataset.i;
+if(b.classList.contains('up'))return;b.classList.add('up');mem.open.push(i);
+if(mem.open.length<2)return;mem.moves++;const [x,y]=mem.open,cx=mem.cards[x],cy=mem.cards[y],els=$('cards').children;
+if(cx.id===cy.id){els[x].classList.add('done');els[y].classList.add('done');mem.found++;mem.score[mem.turn]++;mem.open=[];
+if(mem.found===8){award('memorama');const w=two?(mem.score[0]===mem.score[1]?'¡Empate!':'¡Gana '+esc($('pn'+(mem.score[0]>mem.score[1]?0:1)).value)+'!'):'¡Completado en '+mem.moves+' intentos!';memInfo('<span class="ok">'+w+' Sello conseguido.</span>')}
+else memInfo('<span class="ok">¡Pareja!</span>')}
+else{mem.lock=true;memInfo('<span class="bad">No coinciden…</span>');setTimeout(()=>{els[x].classList.remove('up');els[y].classList.remove('up');mem.open=[];mem.lock=false;if(two)mem.turn=1-mem.turn;memInfo('')},1100)}});
+$('memDecks').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){deck=b.dataset.d;memNew()}});
+$('mem1').onclick=()=>{two=false;$('mem1').classList.add('sel');$('mem2').classList.remove('sel');memNew()};
+$('mem2').onclick=()=>{two=true;$('mem2').classList.add('sel');$('mem1').classList.remove('sel');memNew()};
+$('memNew').onclick=memNew;memNew();
+
+/* ---------- SOPA DE LETRAS ---------- */
+const THEMES={
+'Japón':{note:'Encuentra estas palabras de la cultura japonesa.',w:[['SAKURA'],['KIMONO'],['SAMURAI'],['ORIGAMI'],['TOKIO'],['PALILLOS'],['TEMPLO'],['BAMBU'],['RAMEN'],['MANGA']]},
+'Fútbol':{note:'Vocabulario del partido.',w:[['PORTERO'],['DELANTERO'],['ARBITRO'],['PENALTI'],['ESTADIO'],['BALON'],['CORNER'],['GOLAZO'],['CAMISETA'],['AFICION']]},
+'Ciencia':{note:'Busca la palabra que corresponde a cada pista.',w:[['VOLCAN','Montaña que expulsa lava'],['ATOMO','Partícula diminuta de materia'],['PLANETA','Gira alrededor del Sol'],['IMAN','Atrae el hierro'],['CELULA','Unidad de los seres vivos'],['ENERGIA','Capacidad de hacer un trabajo'],['GRAVEDAD','Nos mantiene en el suelo'],['FOSIL','Resto de un ser vivo antiguo'],['OXIGENO','Lo respiramos'],['ROBOT','Máquina programable']]},
+'Verbos':{note:'¡Reto! Encuentra la forma del pretérito indefinido. Las palabras están escondidas: solo ves la pista.',w:[['TUVE','tener (yo)'],['HICE','hacer (yo)'],['FUIMOS','ir (nosotros)'],['DIJERON','decir (ellos)'],['PUDE','poder (yo)'],['SUPIMOS','saber (nosotros)'],['QUISE','querer (yo)'],['ESTUVO','estar (él)'],['TRAJERON','traer (ellos)'],['VINIERON','venir (ellos)']]}};
+const N=12,DIRS=[[0,1],[1,0],[1,1],[-1,1],[0,-1],[-1,0],[-1,-1],[1,-1]],FILL='AAAEEEIIOOOUURRSSNNLLTTCCDDMMPBGVZQHJF';
+let theme='Japón',sp={};
+$('sopaThemes').innerHTML=Object.keys(THEMES).map(t=>`<button class="btn" data-t="${t}">${t}</button>`).join('');
+const build=words=>{for(let tries=0;tries<50;tries++){const g=Array.from({length:N},()=>Array(N).fill('')),pos=[];let ok=true;
+for(const w of words.slice().sort((a,b)=>b.length-a.length)){let placed=false;
+for(let k=0;k<300&&!placed;k++){const [dr,dc]=DIRS[Math.floor(Math.random()*8)],r=Math.floor(Math.random()*N),c=Math.floor(Math.random()*N),er=r+dr*(w.length-1),ec=c+dc*(w.length-1);
+if(er<0||er>=N||ec<0||ec>=N)continue;let fit=true;for(let i=0;i<w.length;i++){const v=g[r+dr*i][c+dc*i];if(v&&v!==w[i]){fit=false;break}}
+if(!fit)continue;for(let i=0;i<w.length;i++)g[r+dr*i][c+dc*i]=w[i];pos.push(w);placed=true}
+if(!placed){ok=false;break}}
+if(ok){for(const row of g)for(let c=0;c<N;c++)if(!row[c])row[c]=FILL[Math.floor(Math.random()*FILL.length)];return g}}};
+const sopaNew=()=>{document.querySelectorAll('#sopaThemes .btn').forEach(b=>b.classList.toggle('sel',b.dataset.t===theme));
+const T=THEMES[theme];sp={g:build(T.w.map(x=>x[0])),got:{},n:0,start:null,pend:null,ci:0};
+$('sopaTitle').textContent=theme;$('sopaNote').textContent=T.note;
+const grid=$('grid');grid.style.gridTemplateColumns=`repeat(${N},minmax(0,1fr))`;
+grid.innerHTML=sp.g.flatMap((row,r)=>row.map((ch,c)=>`<button class="cell" data-r="${r}" data-c="${c}" tabindex="-1">${ch}</button>`)).join('');
+sopaList();$('sopaMsg').textContent=''};
+const sopaList=()=>{const T=THEMES[theme];$('words').innerHTML=T.w.map(([w,h])=>{const g=sp.got[w];return`<li class="${g?'got':''}"><span>${h?esc(h):''}${h?'':'<b>'+w+'</b>'}</span>${h?(g?'<b>'+w+'</b>':'<span class="lbl">'+w.length+' letras</span>'):(g?'✓':'')}</li>`}).join('')};
+const cellAt=(x,y)=>{const el=document.elementFromPoint(x,y);return el&&el.classList.contains('cell')?el:null};
+const line=(a,b)=>{const r1=+a.dataset.r,c1=+a.dataset.c,r2=+b.dataset.r,c2=+b.dataset.c,dr=Math.sign(r2-r1),dc=Math.sign(c2-c1),lr=Math.abs(r2-r1),lc=Math.abs(c2-c1);
+if(lr&&lc&&lr!==lc)return null;const len=Math.max(lr,lc)+1,out=[];for(let i=0;i<len;i++)out.push([r1+dr*i,c1+dc*i]);return out};
+const cellsOf=pts=>pts.map(([r,c])=>$('grid').children[r*N+c]);
+const clearHl=()=>document.querySelectorAll('#grid .hl').forEach(c=>c.classList.remove('hl'));
+const showSel=(a,b)=>{clearHl();const l=line(a,b);if(l)cellsOf(l).forEach(c=>c.classList.add('hl'));else a.classList.add('hl')};
+const check=(a,b)=>{clearHl();const l=line(a,b);if(!l||l.length<2)return;const s=l.map(([r,c])=>sp.g[r][c]).join(''),rev=[...s].reverse().join('');
+const w=THEMES[theme].w.map(x=>x[0]).find(x=>!sp.got[x]&&(x===s||x===rev));
+if(!w){$('sopaMsg').innerHTML='<span class="bad">Esa no es… ¡sigue buscando!</span>';return}
+sp.got[w]=1;sp.n++;const cls='f'+(sp.ci++%4);cellsOf(l).forEach(c=>{c.classList.remove('f0','f1','f2','f3');c.classList.add(cls)});sopaList();
+if(sp.n===THEMES[theme].w.length){award('sopa');$('sopaMsg').innerHTML='<span class="ok">¡Sopa completa! Sello conseguido.</span>'}else $('sopaMsg').innerHTML='<span class="ok">¡'+w+'!</span>'};
+const grid=$('grid');
+grid.addEventListener('pointerdown',e=>{const c=e.target.closest('.cell');if(!c)return;e.preventDefault();sp.start=c;sp.last=c;showSel(sp.pend||c,c)});
+addEventListener('pointermove',e=>{if(!sp.start)return;const c=cellAt(e.clientX,e.clientY);if(c&&c!==sp.last){sp.last=c;showSel(sp.start,c)}});
+addEventListener('pointerup',()=>{if(!sp.start)return;const a=sp.start,b=sp.last;sp.start=null;
+if(a===b){if(sp.pend&&sp.pend!==a){check(sp.pend,a);sp.pend=null}else{sp.pend=a;clearHl();a.classList.add('hl')}}else{sp.pend=null;check(a,b)}});
+$('sopaThemes').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){theme=b.dataset.t;sopaNew()}});
+$('sopaNew').onclick=sopaNew;sopaNew();
+
+/* ---------- PENALTIS ---------- */
+const QS=[
+['Ayer la selección de Japón ___ 2-1 contra Alemania.','ganó','ganaba','ganará','Pretérito indefinido: acción terminada en un momento concreto (ayer).'],
+['Cuando era pequeña, ___ al fútbol todos los sábados.','jugaba','jugué','jugaré','Imperfecto: costumbre o hábito en el pasado.'],
+['Si ___ a Tokio, visitaría el templo Senso-ji.','fuera','iría','voy','Si + imperfecto de subjuntivo, para una situación hipotética.'],
+['Espero que mañana no ___ durante el partido.','llueva','llueve','lloverá','Esperar que + presente de subjuntivo.'],
+['El próximo verano ___ a Kioto con mi familia.','iremos','íbamos','fuéramos','Futuro: un plan para después.'],
+['Cuando llegamos al estadio, el partido ya ___.','había empezado','empezó','empezaría','Pluscuamperfecto: algo pasó antes que otra acción pasada.'],
+['Los científicos ___ que el monte Fuji es un volcán activo.','dicen','digan','dijeran','Presente de indicativo: información que se afirma como verdadera.'],
+['Me encantaría que mi equipo ___ el Mundial.','ganara','gana','ganará','Condicional + que + imperfecto de subjuntivo.'],
+['¿Alguna vez ___ ramen auténtico?','has comido','comías','comerás','Pretérito perfecto: experiencias en la vida.'],
+['Mientras yo ___ manga, empezó a temblar la casa.','leía','leí','leeré','Imperfecto: acción en desarrollo interrumpida por otra.'],
+['Yo en tu lugar ___ más agua antes del partido.','bebería','bebí','beba','Condicional: para dar consejos.'],
+['Cuando ___ mayor, seré astronauta.','sea','soy','seré','Cuando + subjuntivo para hablar del futuro.'],
+['El agua ___ a 100 °C al nivel del mar.','hierve','hirvió','hierva','Presente: verdades científicas.'],
+['Busco un amigo que ___ hablar japonés.','sepa','sabe','supo','Subjuntivo: buscamos algo que no sabemos si existe.'],
+['En 2002 Japón y Corea del Sur ___ el Mundial juntos.','organizaron','organizaban','organizarán','Pretérito indefinido: hecho histórico terminado.'],
+['Ojalá ___ ver los cerezos en flor la próxima primavera.','pueda','puedo','podré','Ojalá + presente de subjuntivo: deseo posible.'],
+['Si hubieras estudiado, ___ el examen de ciencias.','habrías aprobado','aprobaste','aprobarás','Condicional compuesto: resultado irreal en el pasado.'],
+['Los samuráis ___ armaduras muy decoradas.','llevaban','llevarán','lleven','Imperfecto: descripción en el pasado.'],
+['Dentro de cien años, los trenes ___ aún más rápidos.','serán','eran','fueron','Futuro: predicción.'],
+['Es importante que ___ protector solar en la playa.','te pongas','te pones','te pusiste','Es importante que + presente de subjuntivo.'],
+['La entrenadora me dijo que ___ más rápido.','corriera','corro','correré','Estilo indirecto de una orden en pasado: imperfecto de subjuntivo.'],
+['Newton ___ la ley de la gravedad en el siglo XVII.','formuló','formulará','formule','Pretérito indefinido: hecho histórico.'],
+['Hace tres años que ___ japonés.','estudio','estudié','estudiaré','Hace + tiempo + que + presente: algo que empezó y sigue.'],
+['No creo que el partido ___ cancelado por la lluvia.','sea','es','será','No creer que + subjuntivo: duda.'],
+['¡___ el balón, rápido!','Pásame','Me pasas','Pasarme','Imperativo afirmativo: el pronombre va pegado al final.'],
+['Las plantas ___ oxígeno durante la fotosíntesis.','producen','produzcan','produjeran','Presente: proceso científico que siempre ocurre.'],
+['Si el portero no hubiera saltado, el balón ___ en la portería.','habría entrado','entraba','entrará','Condicional compuesto tras si + pluscuamperfecto de subjuntivo.'],
+['Para cuando termine el curso, ya ___ más de cien kanjis.','habré aprendido','aprendí','aprendía','Futuro perfecto: acción terminada antes de un momento futuro.']];
+const SPOTS=[{n:'←',bx:-95,by:-105,kx:-70,kr:-70},{n:'↑',bx:0,by:-125,kx:0,kr:0},{n:'→',bx:95,by:-105,kx:70,kr:70}];
+let pen={};
+const penNew=()=>{pen={q:shuffle(QS),i:0,you:[],riv:[],busy:false,over:false};penShot()};
+const dots=a=>a.map(g=>`<span class="dot ${g?'g':'x'}"></span>`).join('')+'<span class="dot"></span>'.repeat(Math.max(0,5-a.length));
+const penBoard=()=>{const sum=a=>a.filter(Boolean).length;$('youGoals').textContent=sum(pen.you);$('rivGoals').textContent=sum(pen.riv);$('youDots').innerHTML=dots(pen.you);$('rivDots').innerHTML=dots(pen.riv);
+$('penRound').textContent=pen.you.length<5?'Penalti '+(Math.min(pen.you.length+1,5))+' de 5':'Muerte súbita'};
+const reset=()=>{$('ball').style.transform='';$('keeper').style.transform='';$('shout').textContent=''};
+const penShot=()=>{reset();pen.busy=false;const q=pen.q[pen.i%pen.q.length];pen.cur=q;const opts=shuffle([q[1],q[2],q[3]]);
+$('penQ').innerHTML=esc(q[0]).replace('___','<u>&nbsp;&nbsp;?&nbsp;&nbsp;</u>');
+$('penOpts').innerHTML=opts.map((o,k)=>`<button class="btn" data-o="${esc(o)}" data-k="${k}">${SPOTS[k].n} ${esc(o)}</button>`).join('');
+$('penMsg').textContent='';$('penNext').hidden=true;penBoard()};
+const decided=()=>{const y=pen.you.filter(Boolean).length,r=pen.riv.filter(Boolean).length,ny=pen.you.length,nr=pen.riv.length;
+if(ny<=5&&nr<=5){if(y+(5-ny)<r||r+(5-nr)<y)return true;return ny===5&&nr===5&&y!==r}return ny===nr&&y!==r};
+$('penOpts').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b||pen.busy||pen.over)return;pen.busy=true;
+const k=+b.dataset.k,s=SPOTS[k],good=b.dataset.o===pen.cur[1];
+let kd=good?SPOTS[(k+1+Math.floor(Math.random()*2))%3]:s;
+$('ball').style.transform=`translate(${s.bx}px,${s.by}px) scale(.6)`;$('keeper').style.transform=`translateX(${kd.kx}px) rotate(${kd.kr}deg)`;
+document.querySelectorAll('#penOpts .btn').forEach(x=>{if(x.dataset.o===pen.cur[1])x.classList.add('sel')});
+setTimeout(()=>{$('shout').textContent=good?'¡GOOOL!':'¡PARADA!';pen.you.push(good);
+const rg=Math.random()<.6;pen.riv.push(rg);pen.i++;
+$('penMsg').innerHTML=(good?'<span class="ok">¡Correcto!</span> ':'<span class="bad">Era «'+esc(pen.cur[1])+'».</span> ')+esc(pen.cur[4])+'<br><span class="lbl">Los Tokio Dragons tiran… '+(rg?'¡y marcan!':'¡y fallan!')+'</span>';
+penBoard();
+if(decided()){pen.over=true;const y=pen.you.filter(Boolean).length,r=pen.riv.filter(Boolean).length;
+if(y>r){award('penaltis');$('penMsg').innerHTML+='<br><span class="ok">¡Has ganado la tanda '+y+'-'+r+'! Sello conseguido.</span>'}
+else $('penMsg').innerHTML+='<br><span class="bad">Ganan los Tokio Dragons '+r+'-'+y+'. ¡La revancha!</span>';}
+else $('penNext').hidden=false},650)});
+$('penNext').onclick=penShot;$('penNew').onclick=penNew;penNew();
+
+/* ---------- FRASES REVUELTAS ---------- */
+const FR=[
+['Cuando llegué a Tokio, ya había anochecido.','Pluscuamperfecto'],
+['Si tuviera un robot, le pediría que hiciera mis deberes.','Imperfecto de subjuntivo + condicional'],
+['El portero paró el penalti en el último minuto.','Pretérito indefinido'],
+['Los cerezos florecen en primavera y todo se vuelve rosa.','Presente'],
+['Ojalá mi equipo gane la final del domingo.','Presente de subjuntivo'],
+['Mientras el volcán dormía, los científicos lo vigilaban.','Pretérito imperfecto'],
+['Me gustaría que vinieras conmigo a ver un partido.','Condicional + imperfecto de subjuntivo'],
+['Algunos astronautas japoneses han viajado al espacio.','Pretérito perfecto'],
+['Si hubiera entrenado más, habría marcado el gol.','Pluscuamperfecto de subjuntivo + condicional compuesto'],
+['Mañana visitaremos un museo de robots en Osaka.','Futuro'],
+['Antes de comer, los japoneses dicen «itadakimasu».','Presente'],
+['El entrenador nos pidió que llegáramos temprano.','Imperfecto de subjuntivo']];
+let fr={};
+const frNew=()=>{fr={list:shuffle(FR).slice(0,10),i:0,right:0};frLoad()};
+const frLoad=()=>{if(fr.i>=fr.list.length){$('frMsg').innerHTML='<span class="ok">¡Terminado! '+fr.right+' de '+fr.list.length+' frases correctas.'+(fr.right>=7?' Sello conseguido.':' Consigue 7 para el sello.')+'</span>';if(fr.right>=7)award('frases');
+$('frAns').innerHTML='';$('frPool').innerHTML='<button class="btn main" id="frAgain">Jugar otra vez</button>';$('frAgain').onclick=frNew;return}
+const [s,h]=fr.list[fr.i];fr.words=s.split(' ');fr.pool=shuffle(fr.words.map((w,i)=>({w,i})));fr.ans=[];fr.done=false;
+$('frHint').textContent='Pista: '+h;$('frProg').textContent=(fr.i+1)+' / '+fr.list.length;$('frMsg').textContent='';frDraw()};
+const frDraw=()=>{const t=(a,z)=>a.map((o,k)=>`<button class="tok" data-z="${z}" data-k="${k}">${esc(o.w)}</button>`).join('');$('frAns').innerHTML=t(fr.ans,'a');$('frPool').innerHTML=t(fr.pool,'p')};
+document.querySelector('#g-frases').addEventListener('click',e=>{const b=e.target.closest('.tok');if(!b||fr.done)return;const k=+b.dataset.k;
+if(b.dataset.z==='p')fr.ans.push(fr.pool.splice(k,1)[0]);else fr.pool.push(fr.ans.splice(k,1)[0]);frDraw()});
+$('frClear').onclick=()=>{if(fr.done)return;fr.pool=fr.pool.concat(fr.ans);fr.ans=[];frDraw()};
+$('frCheck').onclick=()=>{if(fr.done||!fr.words)return;if(fr.pool.length){$('frMsg').innerHTML='<span class="bad">Todavía te quedan palabras.</span>';return}
+const ok=fr.ans.map(o=>o.w).join(' ')===fr.words.join(' ');
+if(ok){fr.right++;fr.done=true;$('frMsg').innerHTML='<span class="ok">¡Perfecto! Pulsa «siguiente».</span>'}else $('frMsg').innerHTML='<span class="bad">Casi… revisa el orden y vuelve a comprobar.</span> <span class="lbl">Si te rindes, pulsa «Saltar» para verla.</span>'};
+$('frNext').onclick=()=>{if(!fr.done&&fr.words&&fr.i<fr.list.length&&$('frNext').dataset.show!=='1'){$('frMsg').innerHTML='<span class="lbl">La frase era: </span><b>'+esc(fr.words.join(' '))+'</b>';fr.done=true;$('frNext').dataset.show='1';return}
+$('frNext').dataset.show='';fr.i++;frLoad()};
+frNew();
+}
+</script>
+</body>
+</html>
