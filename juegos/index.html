@@ -78,6 +78,7 @@ main{max-width:1240px;margin:auto;padding:24px max(5vw,16px) 48px}
 .cell.f0{background:#ffc4d3;color:#16203f}.cell.f1{background:#bfe3c8;color:#16203f}.cell.f2{background:#c6d4ff;color:#16203f}.cell.f3{background:#ffe1a8;color:#16203f}
 .words{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .words li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding-bottom:4px}
+.words .lbl{white-space:nowrap}
 .words li.got{color:var(--grass)}.words li.got b{text-decoration:line-through}
 /* penaltis */
 .pitch{border-radius:18px;overflow:hidden;background:#1f6f3c}
@@ -113,7 +114,7 @@ summary{font-weight:800;cursor:pointer}
 <g fill="#fbd3dd" opacity=".85"><circle cx="640" cy="40" r="5"/><circle cx="700" cy="70" r="4"/><circle cx="790" cy="30" r="6"/><circle cx="560" cy="80" r="3"/><circle cx="1180" cy="40" r="5"/><circle cx="860" cy="160" r="4"/></g>
 </svg>
 <div class="topin">
-<div><h1>Pasaporte a Japón</h1><p>Cuatro juegos de español con cultura japonesa, fútbol y ciencia. Completa cada uno y gana su sello.</p></div>
+<div><h1>Pasaporte a Japón</h1><p>Cuatro juegos de español con cultura japonesa de nivel experto, fútbol y ciencia. Completa cada uno y gana su sello.</p></div>
 <div class="stamps" id="stamps"></div>
 </div>
 </header>
@@ -203,10 +204,10 @@ addEventListener('hashchange',route);route();
 
 /* ---------- MEMORAMA ---------- */
 const DECKS={
-'Japón':[['sushi','Arroz con pescado crudo y alga'],['kimono','Traje tradicional largo de seda'],['origami','Arte de doblar papel'],['samurái','Guerrero de la antigua nobleza'],['sakura','Flor del cerezo'],['monte Fuji','Volcán más alto de Japón'],['manga','Cómic que se lee de derecha a izquierda'],['palillos','Se usan para comer en vez de tenedor'],['haiku','Poema de tres versos: 5, 7 y 5 sílabas'],['Shinkansen','Tren bala'],['Tokio','Capital de Japón'],['yen','Moneda de Japón'],['ramen','Sopa de fideos con caldo'],['tsunami','Ola gigante causada por un terremoto'],['karaoke','Cantar con música grabada'],['katana','Espada curva de los samuráis']],
+'Japón experto':[['ikigai','Razón de ser: aquello que da sentido a tu vida'],['wabi-sabi','Belleza de lo imperfecto, lo sencillo y lo efímero'],['kintsugi','Reparar cerámica rota resaltando las grietas con oro'],['omotenashi','Hospitalidad que se anticipa a lo que necesita el huésped'],['hanami','Costumbre de contemplar los cerezos en flor'],['ikebana','Arte de componer arreglos florales'],['bonsái','Árbol en miniatura cultivado en una maceta'],['sintoísmo','Religión autóctona que venera a los kami'],['torii','Arco que señala la entrada a un santuario'],['shogun','Jefe militar que gobernaba en nombre del emperador'],['era Meiji','Época (1868-1912) en que Japón se modernizó'],['kanji','Caracteres de origen chino usados al escribir'],['hiragana','Silabario para palabras nativas y terminaciones gramaticales'],['katakana','Silabario para palabras de origen extranjero'],['tatami','Estera de paja de arroz que recubre el suelo'],['onsen','Baño de aguas termales de origen volcánico'],['ryokan','Posada tradicional con tatami y futón'],['kabuki','Teatro clásico de maquillaje y vestuario espectaculares'],['kaizen','Filosofía de mejora continua a pequeños pasos'],['matcha','Té verde molido que se bate en la ceremonia del té'],['Hokkaido','La isla más septentrional del archipiélago'],['daruma','Muñeco al que se pinta un ojo al formular un deseo'],['Tanabata','Festival de las estrellas: se cuelgan deseos en el bambú'],['Dieta','Nombre del Parlamento japonés']],
 'Verbos':[['ir · pretérito · nosotros','fuimos'],['hacer · futuro · yo','haré'],['poder · condicional · ella','podría'],['tener · subj. presente · tú','tengas'],['ser · imperfecto · ellos','eran'],['decir · pretérito · ellos','dijeron'],['poner · pluscuamperfecto · yo','había puesto'],['querer · subj. imperfecto · yo','quisiera'],['saber · futuro · nosotros','sabremos'],['venir · pretérito · usted','vino'],['ver · perfecto · tú','has visto'],['romper · participio','roto'],['salir · imperativo · tú','sal'],['dormir · gerundio','durmiendo'],['jugar · subj. presente · nosotros','juguemos'],['caber · presente · yo','quepo']],
 'Fútbol y ciencia':[['árbitro','Hace cumplir las reglas del partido'],['portero','Puede tocar el balón con las manos'],['fuera de juego','Posición prohibida al recibir un pase'],['córner','Saque desde la esquina del campo'],['Mundial','Torneo de selecciones cada cuatro años'],['tarjeta roja','Expulsión del partido'],['volcán','Montaña que expulsa lava'],['terremoto','Movimiento brusco de la corteza terrestre'],['fotosíntesis','Las plantas fabrican alimento con luz'],['gravedad','Fuerza que nos atrae hacia la Tierra'],['átomo','Partícula más pequeña de un elemento'],['imán','Atrae objetos de hierro'],['microscopio','Sirve para ver cosas diminutas'],['célula','Unidad básica de los seres vivos'],['oxígeno','Gas que necesitamos para respirar'],['planeta','Cuerpo que gira alrededor de una estrella']]};
-let deck='Japón',two=false,mem={};
+let deck='Japón experto',two=false,mem={};
 $('memDecks').innerHTML=Object.keys(DECKS).map(d=>`<button class="btn" data-d="${esc(d)}">${esc(d)}</button>`).join('');
 const memNew=()=>{
 document.querySelectorAll('#memDecks .btn').forEach(b=>b.classList.toggle('sel',b.dataset.d===deck));
@@ -231,12 +232,12 @@ $('memNew').onclick=memNew;memNew();
 
 /* ---------- SOPA DE LETRAS ---------- */
 const THEMES={
-'Japón':{note:'Encuentra estas palabras de la cultura japonesa.',w:[['SAKURA'],['KIMONO'],['SAMURAI'],['ORIGAMI'],['TOKIO'],['PALILLOS'],['TEMPLO'],['BAMBU'],['RAMEN'],['MANGA']]},
+'Japón experto':{note:'Nivel experto: las palabras están escondidas. Lee la definición y búscala en la sopa.',w:[['KINTSUGI','Reparar cerámica con oro'],['IKEBANA','Arte de los arreglos florales'],['BONSAI','Árbol en miniatura'],['TATAMI','Estera que cubre el suelo'],['ONSEN','Baño de aguas termales'],['KABUKI','Teatro clásico muy maquillado'],['SHOGUN','Jefe militar del Japón feudal'],['HIRAGANA','Silabario para palabras nativas'],['KATAKANA','Silabario para palabras extranjeras'],['OMOTENASHI','Hospitalidad japonesa'],['WABISABI','Belleza de lo imperfecto'],['HANAMI','Contemplar los cerezos en flor'],['TORII','Arco de entrada a un santuario'],['KAIZEN','Mejora continua'],['MATCHA','Té verde en polvo'],['DARUMA','Muñeco de los deseos'],['IKIGAI','Razón de ser'],['RYOKAN','Posada tradicional']]},
 'Fútbol':{note:'Vocabulario del partido.',w:[['PORTERO'],['DELANTERO'],['ARBITRO'],['PENALTI'],['ESTADIO'],['BALON'],['CORNER'],['GOLAZO'],['CAMISETA'],['AFICION']]},
 'Ciencia':{note:'Busca la palabra que corresponde a cada pista.',w:[['VOLCAN','Montaña que expulsa lava'],['ATOMO','Partícula diminuta de materia'],['PLANETA','Gira alrededor del Sol'],['IMAN','Atrae el hierro'],['CELULA','Unidad de los seres vivos'],['ENERGIA','Capacidad de hacer un trabajo'],['GRAVEDAD','Nos mantiene en el suelo'],['FOSIL','Resto de un ser vivo antiguo'],['OXIGENO','Lo respiramos'],['ROBOT','Máquina programable']]},
 'Verbos':{note:'¡Reto! Encuentra la forma del pretérito indefinido. Las palabras están escondidas: solo ves la pista.',w:[['TUVE','tener (yo)'],['HICE','hacer (yo)'],['FUIMOS','ir (nosotros)'],['DIJERON','decir (ellos)'],['PUDE','poder (yo)'],['SUPIMOS','saber (nosotros)'],['QUISE','querer (yo)'],['ESTUVO','estar (él)'],['TRAJERON','traer (ellos)'],['VINIERON','venir (ellos)']]}};
-const N=12,DIRS=[[0,1],[1,0],[1,1],[-1,1],[0,-1],[-1,0],[-1,-1],[1,-1]],FILL='AAAEEEIIOOOUURRSSNNLLTTCCDDMMPBGVZQHJF';
-let theme='Japón',sp={};
+const N=12,DIRS=[[0,1],[1,0],[1,1],[-1,1],[0,-1],[-1,0],[-1,-1],[1,-1]],FILL='AAAEEEIIOOOUURRSSNNLLTTCCDDMMPBGVZQHJFKKWY';
+let theme='Japón experto',sp={};
 $('sopaThemes').innerHTML=Object.keys(THEMES).map(t=>`<button class="btn" data-t="${t}">${t}</button>`).join('');
 const build=words=>{for(let tries=0;tries<50;tries++){const g=Array.from({length:N},()=>Array(N).fill('')),pos=[];let ok=true;
 for(const w of words.slice().sort((a,b)=>b.length-a.length)){let placed=false;
@@ -246,12 +247,12 @@ if(!fit)continue;for(let i=0;i<w.length;i++)g[r+dr*i][c+dc*i]=w[i];pos.push(w);p
 if(!placed){ok=false;break}}
 if(ok){for(const row of g)for(let c=0;c<N;c++)if(!row[c])row[c]=FILL[Math.floor(Math.random()*FILL.length)];return g}}};
 const sopaNew=()=>{document.querySelectorAll('#sopaThemes .btn').forEach(b=>b.classList.toggle('sel',b.dataset.t===theme));
-const T=THEMES[theme];sp={g:build(T.w.map(x=>x[0])),got:{},n:0,start:null,pend:null,ci:0};
+const T=THEMES[theme],W=shuffle(T.w).slice(0,10);sp={w:W,g:build(W.map(x=>x[0])),got:{},n:0,start:null,pend:null,ci:0};
 $('sopaTitle').textContent=theme;$('sopaNote').textContent=T.note;
 const grid=$('grid');grid.style.gridTemplateColumns=`repeat(${N},minmax(0,1fr))`;
 grid.innerHTML=sp.g.flatMap((row,r)=>row.map((ch,c)=>`<button class="cell" data-r="${r}" data-c="${c}" tabindex="-1">${ch}</button>`)).join('');
 sopaList();$('sopaMsg').textContent=''};
-const sopaList=()=>{const T=THEMES[theme];$('words').innerHTML=T.w.map(([w,h])=>{const g=sp.got[w];return`<li class="${g?'got':''}"><span>${h?esc(h):''}${h?'':'<b>'+w+'</b>'}</span>${h?(g?'<b>'+w+'</b>':'<span class="lbl">'+w.length+' letras</span>'):(g?'✓':'')}</li>`}).join('')};
+const sopaList=()=>{$('words').innerHTML=sp.w.map(([w,h])=>{const g=sp.got[w];return`<li class="${g?'got':''}"><span>${h?esc(h):''}${h?'':'<b>'+w+'</b>'}</span>${h?(g?'<b>'+w+'</b>':'<span class="lbl">'+w.length+' letras</span>'):(g?'✓':'')}</li>`}).join('')};
 const cellAt=(x,y)=>{const el=document.elementFromPoint(x,y);return el&&el.classList.contains('cell')?el:null};
 const line=(a,b)=>{const r1=+a.dataset.r,c1=+a.dataset.c,r2=+b.dataset.r,c2=+b.dataset.c,dr=Math.sign(r2-r1),dc=Math.sign(c2-c1),lr=Math.abs(r2-r1),lc=Math.abs(c2-c1);
 if(lr&&lc&&lr!==lc)return null;const len=Math.max(lr,lc)+1,out=[];for(let i=0;i<len;i++)out.push([r1+dr*i,c1+dc*i]);return out};
@@ -259,10 +260,10 @@ const cellsOf=pts=>pts.map(([r,c])=>$('grid').children[r*N+c]);
 const clearHl=()=>document.querySelectorAll('#grid .hl').forEach(c=>c.classList.remove('hl'));
 const showSel=(a,b)=>{clearHl();const l=line(a,b);if(l)cellsOf(l).forEach(c=>c.classList.add('hl'));else a.classList.add('hl')};
 const check=(a,b)=>{clearHl();const l=line(a,b);if(!l||l.length<2)return;const s=l.map(([r,c])=>sp.g[r][c]).join(''),rev=[...s].reverse().join('');
-const w=THEMES[theme].w.map(x=>x[0]).find(x=>!sp.got[x]&&(x===s||x===rev));
+const w=sp.w.map(x=>x[0]).find(x=>!sp.got[x]&&(x===s||x===rev));
 if(!w){$('sopaMsg').innerHTML='<span class="bad">Esa no es… ¡sigue buscando!</span>';return}
 sp.got[w]=1;sp.n++;const cls='f'+(sp.ci++%4);cellsOf(l).forEach(c=>{c.classList.remove('f0','f1','f2','f3');c.classList.add(cls)});sopaList();
-if(sp.n===THEMES[theme].w.length){award('sopa');$('sopaMsg').innerHTML='<span class="ok">¡Sopa completa! Sello conseguido.</span>'}else $('sopaMsg').innerHTML='<span class="ok">¡'+w+'!</span>'};
+if(sp.n===sp.w.length){award('sopa');$('sopaMsg').innerHTML='<span class="ok">¡Sopa completa! Sello conseguido.</span>'}else $('sopaMsg').innerHTML='<span class="ok">¡'+w+'!</span>'};
 const grid=$('grid');
 grid.addEventListener('pointerdown',e=>{const c=e.target.closest('.cell');if(!c)return;e.preventDefault();sp.start=c;sp.last=c;showSel(sp.pend||c,c)});
 addEventListener('pointermove',e=>{if(!sp.start)return;const c=cellAt(e.clientX,e.clientY);if(c&&c!==sp.last){sp.last=c;showSel(sp.start,c)}});
